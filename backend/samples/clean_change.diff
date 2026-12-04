@@ -1,0 +1,16 @@
+diff --git a/src/format.ts b/src/format.ts
+index 1a2b3c4..5d6e7f8 100644
+--- a/src/format.ts
++++ b/src/format.ts
+@@ -1,5 +1,12 @@
+ export function formatBytes(bytes: number): string {
+-  return bytes + " B";
++  const units = ["B", "KB", "MB", "GB"];
++  let value = bytes;
++  let unit = 0;
++  while (value >= 1024 && unit < units.length - 1) {
++    value /= 1024;
++    unit += 1;
++  }
++  return `${value.toFixed(unit === 0 ? 0 : 1)} ${units[unit]}`;
+ }
