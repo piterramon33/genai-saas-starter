@@ -1,8 +1,9 @@
 """Test setup.
 
 Tests run against a throwaway **SQLite** file database (no Docker needed) with the ``fake`` LLM
-provider, so nothing touches the network. Postgres-specific behaviour is covered by running the
-same Alembic migration in Docker; the schema uses only portable column types.
+provider, so nothing touches the network. The schema uses only portable column types. To run the
+same suite on Postgres, point ``TEST_DATABASE_URL`` at an empty database (its tables are created
+here and its rows are deleted after every test, so never use a database you care about).
 """
 
 from __future__ import annotations
@@ -15,7 +16,8 @@ from pathlib import Path
 _TMP = Path(tempfile.mkdtemp(prefix="saas-tests-"))
 os.environ.update(
     {
-        "DATABASE_URL": f"sqlite:///{(_TMP / 'test.db').as_posix()}",
+        "DATABASE_URL": os.environ.get("TEST_DATABASE_URL")
+        or f"sqlite:///{(_TMP / 'test.db').as_posix()}",
         "ENVIRONMENT": "test",
         "LLM_PROVIDER": "fake",
         "LLM_MODEL": "",

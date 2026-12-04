@@ -205,7 +205,13 @@ npx tsc --noEmit
 npm run build
 ```
 
-The test database is a throwaway **SQLite** file created per run, so the suite needs neither Docker nor Postgres. The schema uses only portable types, and one test runs the real Alembic migration up and down. Postgres itself is exercised by `docker compose up`.
+The test database is a throwaway **SQLite** file created per run, so the suite needs neither Docker nor Postgres. The schema uses only portable types, and one test runs the real Alembic migration up and down.
+
+To run the same suite on Postgres, point `TEST_DATABASE_URL` at an **empty, disposable** database (the suite creates its tables and deletes every row after each test):
+
+```bash
+TEST_DATABASE_URL=postgresql+psycopg://saas:saas@localhost:5432/saas_test uv run pytest
+```
 
 The suite covers:
 
