@@ -56,7 +56,12 @@ export default function HistoryPage() {
           </Select>
         </div>
         {error && <Alert>{error}</Alert>}
-        {loading && !data ? <Spinner /> : data && <ReviewTable reviews={data.items} />}
+        {loading && !data ? <Spinner /> : data && (
+          <ReviewTable
+            reviews={data.items}
+            emptyMessage={debounced || status ? "No reviews match these filters." : undefined}
+          />
+        )}
         {data && data.total > PAGE_SIZE && (
           <div className="mt-4 flex items-center justify-between text-sm text-zinc-500">
             <span>

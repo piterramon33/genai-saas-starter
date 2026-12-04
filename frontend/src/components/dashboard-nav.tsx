@@ -18,9 +18,11 @@ function NavLinks({ pathname }: { pathname: string | null }) {
   return (
     <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:pb-0">
       {NAV.map((item) => {
+        // Match whole segments so "/dashboard/reviews" does not also light up "/dashboard/review".
         const active =
           pathname !== null &&
-          (item.href === "/dashboard" ? pathname === item.href : pathname.startsWith(item.href));
+          (pathname === item.href ||
+            (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`)));
         return (
           <Link
             key={item.href}

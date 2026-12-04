@@ -5,9 +5,15 @@ import type { ReviewSummary } from "@/lib/types";
 
 import { StatusBadge, cn } from "./ui";
 
-export function ReviewTable({ reviews }: { reviews: ReviewSummary[] }) {
+export function ReviewTable({
+  reviews,
+  emptyMessage = "No reviews yet.",
+}: {
+  reviews: ReviewSummary[];
+  emptyMessage?: string;
+}) {
   if (reviews.length === 0) {
-    return <p className="py-8 text-center text-sm text-zinc-500">No reviews yet.</p>;
+    return <p className="py-8 text-center text-sm text-zinc-500">{emptyMessage}</p>;
   }
   return (
     <div className="overflow-x-auto">
