@@ -129,7 +129,7 @@ npm install
 npm run dev
 ```
 
-Browsers treat `http://localhost` as a secure context, so the `Secure` cookies work in local dev. If your browser refuses them, set `COOKIE_SECURE=false` for development only.
+Browsers treat `http://localhost` as a secure context, so the `Secure` cookies work in local dev. Chrome and Firefox accept them; if your browser refuses them (Safari can, on plain `http`), set `COOKIE_SECURE=false` for development only.
 
 ## Using the API
 
