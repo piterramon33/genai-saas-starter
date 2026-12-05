@@ -92,6 +92,29 @@ def test_heuristic_output_always_validates() -> None:
     assert again.findings[0].line == 1 and again.score == 100 - 30 - 3 - 1
 
 
+@pytest.mark.parametrize(
+    "line",
+    [
+        "os.system(input())",
+        "out = os.popen('ls ' + path).read()",
+        "child_process.exec(`rm -rf ${dir}`)",
+        "execSync('git log ' + ref)",
+    ],
+)
+def test_shell_string_commands_are_flagged(line: str) -> None:
+    titles = [f.title for f in review(line + "\n").findings]
+    assert titles == ["Command run through a shell"]
+
+
+def test_python_exec_is_reported_once() -> None:
+    titles = [f.title for f in review("exec('x = 1')\n").findings]
+    assert titles == ["Use of eval/exec"]
+
+
+def test_regex_exec_method_is_not_eval() -> None:
+    assert review("const m = /a(b)/.exec(input);\n").findings == []
+
+
 def test_clean_code_scores_100() -> None:
     assert review("def add(a: int, b: int) -> int:\n    return a + b\n").score == 100
 

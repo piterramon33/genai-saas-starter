@@ -42,7 +42,8 @@ RULES: list[Rule] = [
         "Use parameterised queries, e.g. cursor.execute('... WHERE id = %s', (user_id,)).",
     ),
     Rule(
-        re.compile(r"\b(eval|exec)\s*\("),
+        # Bare calls only: method calls such as regex.exec() or child_process.exec() are not eval.
+        re.compile(r"(?<![.\w])(eval|exec)\s*\("),
         Severity.high,
         "Use of eval/exec",
         "Evaluating dynamic code can execute attacker-controlled input.",
@@ -54,6 +55,14 @@ RULES: list[Rule] = [
         "Shell injection risk",
         "Running a subprocess with shell=True lets shell metacharacters in arguments run commands.",
         "Pass the command as a list of arguments and drop shell=True.",
+    ),
+    Rule(
+        re.compile(r"\bos\.(system|popen)\s*\(|\bchild_process\.exec(Sync)?\s*\(|\bexecSync\s*\("),
+        Severity.high,
+        "Command run through a shell",
+        "os.system / os.popen (and Node's exec) hand the whole string to a shell, so any "
+        "untrusted part of it can run extra commands.",
+        "Use subprocess.run([...]) (or execFile in Node) with an argument list, never a string.",
     ),
     Rule(
         re.compile(r"verify\s*=\s*False"),
