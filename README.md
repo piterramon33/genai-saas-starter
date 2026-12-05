@@ -271,4 +271,4 @@ A Pro edition with extra features for teams is planned. [Learn more (link coming
 
 ## License
 
-License: TBD
+MIT. See [LICENSE](LICENSE).
